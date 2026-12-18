@@ -50,7 +50,7 @@ def test_front_matter_values_stay_strings(kb):
 
 def test_version_combines_date_and_content_hash(kb):
     date, digest = kb.version.split("+")
-    assert date == "2026-12-15" and len(digest) == 8
+    assert date == "2026-12-18" and len(digest) == 8
 
 
 def test_placeholder_content_is_flagged(kb):
@@ -77,7 +77,7 @@ def test_version_changes_on_edit_even_without_bump(kb, kb_copy):
 
 def test_version_of_1_10_is_not_read_as_1_1(kb_copy):
     f = kb_copy / "02-faq.md"
-    f.write_text(f.read_text(encoding="utf-8").replace("version: 1.0", "version: 1.10"), encoding="utf-8")
+    f.write_text(f.read_text(encoding="utf-8").replace("version: 1.1", "version: 1.10"), encoding="utf-8")
     assert load_kb(kb_copy).docs["faq"].version == "1.10"
 
 

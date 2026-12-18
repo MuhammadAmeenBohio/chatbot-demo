@@ -1,8 +1,8 @@
 ---
 doc_id: faq
 title: Frequently asked questions
-version: 1.0
-last_updated: 2026-12-15
+version: 1.1
+last_updated: 2026-12-18
 language: en
 status: DUMMY DATA FOR DEMO
 ---
@@ -71,6 +71,14 @@ transfers are private, which means the least walking.
 Wheelchair and special assistance requests are arranged through the office.
 
 ## About the agency
+
+**Which countries do you provide services to?**
+Saudi Arabia only. All packages are Umrah trips to Makkah and Madinah,
+departing from Pakistan. The agency does not offer tours to other countries.
+
+**What services do you offer?**
+Umrah packages: visa, flights (except the Land Package), hotels in Makkah and
+Madinah, transfers and Ziyarat, as listed for each package.
 
 **How long have you been operating?**
 Since 1998.

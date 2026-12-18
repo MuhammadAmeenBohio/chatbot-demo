@@ -1,8 +1,8 @@
 ---
 doc_id: office-contact
 title: Office and contact details
-version: 1.0
-last_updated: 2026-12-15
+version: 1.1
+last_updated: 2026-12-18
 language: en
 status: DUMMY DATA FOR DEMO
 ---
@@ -14,6 +14,18 @@ status: DUMMY DATA FOR DEMO
 - **Name:** Al-Noor Travels & Tours
 - **Operating since:** 1998
 - **Licence:** DUMMY-HAJ-UMR-0421
+
+## Services and destinations
+
+- **Country served:** Saudi Arabia only. Every package is an Umrah trip to
+  Makkah and Madinah.
+- **Other countries:** The agency does not offer tour packages to any other
+  country (no Turkey, Dubai, Malaysia, Europe or other holiday tours).
+- **Customers:** Travellers from Pakistan. Packages depart from Karachi, and
+  some also from Lahore and Islamabad (see the packages document).
+- **Services:** Umrah packages (visa, flights, hotels, transfers, Ziyarat, as
+  listed per package). Hajj, flight-only tickets, visa-only and hotel-only
+  requests are handled by the office directly.
 
 ## Office
 

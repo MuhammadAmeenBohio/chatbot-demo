@@ -24,8 +24,9 @@ ReasonCode = Literal[
 REASON_CODES: frozenset[str] = frozenset(ReasonCode.__args__)
 
 # Known intents answered by an authored template, with the template they use.
+# Greetings are not here: the model answers them, so a salam gets
+# "Wa Alaikum Assalam" and a greeting with a question gets an answer.
 TEMPLATE_INTENTS: dict[str, str] = {
-    "greeting": "T1",
     "package_list": "T2",
     "package_detail": "T3",
     "compare": "T4",

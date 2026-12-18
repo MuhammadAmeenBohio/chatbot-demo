@@ -1,11 +1,11 @@
 ---
 doc_id: roman-urdu-style
 title: Roman Urdu style guide and reply templates
-version: 1.3
-last_updated: 2026-12-15
+version: 1.4
+last_updated: 2026-12-18
 language: roman-ur + en
 status: DUMMY DATA FOR DEMO
-note: Templates must be reviewed by a native speaker from the agency before launch. English versions of T3-T6 and T8-T10 are engineer drafts (v1.1) pending that review. v1.2 unwraps template lines and moves "Haram se" into the distance slot; wording otherwise unchanged. v1.3 adds T11 (acknowledgement), taken from the few-shot "ok" example; its English is an engineer draft.
+note: Templates must be reviewed by a native speaker from the agency before launch. English versions of T3-T6 and T8-T10 are engineer drafts (v1.1) pending that review. v1.2 unwraps template lines and moves "Haram se" into the distance slot; wording otherwise unchanged. v1.3 adds T11 (acknowledgement), taken from the few-shot "ok" example; its English is an engineer draft. In v1.4 greetings are now answered by the model (T1 is kept as reference wording only); adds salam and services few-shot examples.
 ---
 
 # Roman Urdu style guide
@@ -242,6 +242,19 @@ tak pohancha deta hoon", because the bot does not do that.
 
 Use six to eight of these in the system prompt. They pin the register harder
 than any instruction.
+
+**Customer:** Assalamualaikum
+**Bot:** Wa Alaikum Assalam! Al-Noor Travels & Tours mein khush aamdeed. Hum
+Umrah packages ki maloomat dete hain. Aap kis package ke baare mein janna
+chahte hain?
+
+**Customer:** hi
+**Bot:** Assalam o Alaikum, welcome to Al-Noor Travels & Tours. I can help with
+our Umrah packages. What would you like to know?
+
+**Customer:** Assalam o Alaikum, aap kin mulkon ke liye service dete hain?
+**Bot:** Wa Alaikum Assalam! Hum Saudi Arabia ke liye Umrah packages dete hain,
+Makkah aur Madinah mein. Kisi aur mulk ke tour packages hamare paas nahi hain.
 
 **Customer:** umrah package ka rate kya hai
 **Bot:** Hamare paas 5 Umrah packages hain, PKR 165,000 se PKR 625,000 tak.

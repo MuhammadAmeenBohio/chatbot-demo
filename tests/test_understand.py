@@ -50,8 +50,11 @@ def test_reason_code_ignored_unless_office_business(kb, intent):
 
 
 def test_greeting_with_stray_reason_code_still_gets_greeting(kb):
+    # Greetings are answered by the model (so a salam gets "Wa Alaikum Assalam"),
+    # and a stray reason code must not send them to the office.
     s = run(kb, "Assalam o Alaikum", fixed(intent="greeting", reason_code="out_of_data", language="ur-roman"))
-    assert s.template_id == "T1"
+    assert s.out_of_scope_reason is None
+    assert s.answered_by == "generation"
 
 
 def test_budget_not_in_the_message_is_dropped(kb):
@@ -114,7 +117,7 @@ def test_unparseable_budget_leaves_number_empty(kb):
 
 
 def test_tokens_recorded(kb):
-    s = run(kb, "hello there", fixed(intent="greeting"))
+    s = run(kb, "packages batao", fixed(intent="package_list"))
     assert (s.tokens_in, s.tokens_out) == (100, 20)
 
 

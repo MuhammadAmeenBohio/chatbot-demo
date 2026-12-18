@@ -76,14 +76,17 @@ office_business with reason_code out_of_data (or custom_or_group_quote for a \
 discount or negotiated rate).
 
 ## Intents
-- greeting: a greeting or opener with no question ("salam", "hi", "AoA").
+- greeting: a greeting or opener with no question ("salam", "hi", "AoA"). \
+A greeting followed by a question takes the question's intent.
 - package_list: wants to see the packages or general rates ("packages kya hain", "rates batao").
 - package_detail: asks about one specific package or one detail of it.
 - compare: asks the difference between two packages.
 - budget_match: states a budget or asks what fits a budget.
 - documents: asks which documents are needed for a package.
 - general_question: any other question about the published packages, hotels, \
-transport, Ziyarat, timing or the agency that the knowledge base could answer.
+transport, Ziyarat, timing or the agency itself (its services, which countries \
+or cities it serves, where it operates, licence, history). When unsure between \
+this and office_business/out_of_data, choose general_question.
 - acknowledgement: "ok", "theek hai", "shukriya", "thanks", with no question.
 - office_business: must go to the office. Always set reason_code.
 
@@ -99,8 +102,8 @@ hotel or duration, discounts, departure cities not offered
 - hajj_enquiry: anything about Hajj
 - complaint: a complaint about a past trip, staff or refund
 - religious_ruling: any religious ruling or how to perform an act of worship
-- out_of_data: anything else outside the packages, or visa approval chances, \
-past rejections or overstays
+- out_of_data: clearly unrelated to the agency or travel (weather, politics, \
+coding), or visa approval chances, past rejections or overstays
 
 ## Packages
 {packages}

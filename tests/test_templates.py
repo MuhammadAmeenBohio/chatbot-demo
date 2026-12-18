@@ -117,7 +117,6 @@ def test_unrecognised_office_hours_sent_unchanged():
 # --- each intent through the pipeline ----------------------------------------------------
 
 CASES = [
-    (dict(intent="greeting"), "T1"),
     (dict(intent="package_list"), "T2"),
     (dict(intent="package_detail", package_ids=["umrah-economy-14"]), "T3"),
     (dict(intent="package_detail", package_ids=["umrah-premium-12"], field="distance"), "T3"),
@@ -222,7 +221,7 @@ def test_failed_template_degrades_to_office_handoff(monkeypatch):
     def boom(state, c):
         raise KeyError("slot")
     monkeypatch.setattr(respond, "_choose", boom)
-    s = run("en", intent="greeting")
+    s = run("en", intent="package_list")
     assert s.answered_by == "handoff" and s.template_id == "T7"
     assert s.error == "template: KeyError"
     assert "021-3456 7890" in s.reply.text

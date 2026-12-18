@@ -98,6 +98,7 @@ def test_prompt_includes_conversation():
 
 def test_prompt_states_the_grounding_rules():
     system, _ = _prompt()
-    assert "Answer only from the documents" in system
+    assert "Answer from the documents" in system
+    assert "Wa Alaikum Assalam" in system
     assert "set answerable to false" in system
     assert "Never use Urdu or Arabic script" in system
