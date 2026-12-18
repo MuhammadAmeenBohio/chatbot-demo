@@ -14,6 +14,7 @@ Read it with e.g.:  Get-Content logs\\traces.jsonl -Tail 1 | python -m json.tool
 """
 
 import json
+import logging
 import os
 import threading
 from datetime import datetime, timezone
@@ -24,12 +25,15 @@ from app.turnlog import hash_user
 
 DEFAULT_TRACE_FILE = Path(__file__).resolve().parent.parent / "logs" / "traces.jsonl"
 _lock = threading.Lock()
+log = logging.getLogger(__name__)
 
 
 def trace_path() -> Path | None:
     value = os.environ.get("TRACE_FILE")
     if value is None:
-        return DEFAULT_TRACE_FILE
+        # Serverless hosts (Vercel) allow writes only under /tmp, and wipe it
+        # when the instance stops: traces there are short-lived.
+        return Path("/tmp/traces.jsonl") if os.environ.get("VERCEL") else DEFAULT_TRACE_FILE
     return Path(value) if value.strip() else None
 
 
@@ -78,8 +82,12 @@ def write_trace(state: TurnState, latency_ms: int) -> None:
     path = trace_path()
     if path is None:
         return
-    line = json.dumps(build_trace(state, latency_ms), ensure_ascii=False)
-    with _lock:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as f:
-            f.write(line + "\n")
+    try:
+        line = json.dumps(build_trace(state, latency_ms), ensure_ascii=False)
+        with _lock:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as f:
+                f.write(line + "\n")
+    except Exception as e:
+        # A trace problem (read-only disk, full disk) must never break a reply.
+        log.warning("trace not written to %s: %s: %s", path, type(e).__name__, e)

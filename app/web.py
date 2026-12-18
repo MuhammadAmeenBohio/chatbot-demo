@@ -74,15 +74,26 @@ class KBHolder:
 
 KB = KBHolder()
 SESSIONS = Store()
+_kb_lock = threading.Lock()
+
+
+def get_kb() -> KnowledgeBase:
+    """Load and validate the KB once. Called at startup, and again on first
+    use in case the host (e.g. a serverless platform) skips startup hooks."""
+    if KB.kb is None:
+        with _kb_lock:
+            if KB.kb is None:
+                kb = load_kb()
+                content(kb)  # a bad template or fact fails here, not mid-conversation
+                KB.kb = kb
+                log.info("knowledge base %s loaded (%d docs%s)", kb.version, len(kb.docs),
+                         ", DUMMY DATA" if kb.is_dummy else "")
+    return KB.kb
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Fail at startup, not on the first customer, if the KB or a template is bad.
-    kb = load_kb()
-    content(kb)
-    KB.kb = kb
-    log.info("knowledge base %s loaded (%d docs%s)", kb.version, len(kb.docs), ", DUMMY DATA" if kb.is_dummy else "")
+    get_kb()  # fail at startup, not on the first customer, if the KB is bad
     yield
 
 
@@ -105,14 +116,16 @@ def index():
 def info():
     from app.facts import office
 
-    kb = KB.kb
+    kb = get_kb()
     return {"agency": office(kb).agency_name, "kb_version": kb.version, "dummy": kb.is_dummy}
 
 
 @app.post("/api/chat")
 def chat(body: ChatIn):
-    kb = KB.kb
-    if kb is None:
+    try:
+        kb = get_kb()
+    except Exception as e:
+        log.error("knowledge base failed to load: %s: %s", type(e).__name__, e)
         raise HTTPException(503, "knowledge base not loaded")
     session = SESSIONS.get(body.session_id)
     with session.lock:  # one turn at a time per conversation

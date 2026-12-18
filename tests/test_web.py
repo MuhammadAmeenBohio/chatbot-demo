@@ -85,6 +85,26 @@ def test_overlong_message_rejected(client):
     assert r.status_code == 422
 
 
+def test_works_when_host_skips_startup(monkeypatch):
+    # Serverless hosts may not run the lifespan hook: the KB loads on first use.
+    monkeypatch.setattr(web, "KB", web.KBHolder())
+    c = TestClient(web.app)  # no "with": startup does not run
+    assert c.get("/api/info").json()["agency"] == "Al-Noor Travels & Tours"
+
+
+def test_root_entrypoint_exposes_the_app():
+    import main
+    assert main.app is web.app
+
+
+def test_unwritable_trace_does_not_break_a_reply(client, monkeypatch, tmp_path):
+    blocker = tmp_path / "file"
+    blocker.write_text("x")
+    monkeypatch.setenv("TRACE_FILE", str(blocker / "traces.jsonl"))  # parent is a file
+    d = say(client, "salam")
+    assert d["reply"]["text"]
+
+
 def test_sessions_capped(client, monkeypatch):
     monkeypatch.setattr(web, "MAX_SESSIONS", 3)
     for i in range(5):
