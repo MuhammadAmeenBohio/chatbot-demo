@@ -1,0 +1,36 @@
+# --- Secrets ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Planning documents (kept local, not in the repo) ------------------------
+wbs.md
+Umrah chatbot SDS and WBS.md
+
+# --- Logs and traces (traces hold customer messages: never commit) -----------
+logs/
+*.log
+*.jsonl
+
+# --- Python ------------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Tool caches and reports --------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Editor and OS files -------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
